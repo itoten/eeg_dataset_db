@@ -34,6 +34,7 @@ The design follows `ser_dataset_db` (a database of speech emotion recognition da
 | Disagreements between sources | `views/discrepancies.csv` |
 | Where a value comes from | `data/evidence.csv` (filter by `dataset_id` and `field`), then `data/sources.csv` by `source_id` |
 | Meaning, type and allowed nulls of a column | `schema/columns.csv`; allowed values in `schema/enums.csv`; table keys in `schema/tables.csv` |
+| Setting up on a new machine, current state | `docs/handoff.md` (in Japanese) |
 | How the DB was designed | `docs/README.md` (index of discussions and plans, in Japanese) |
 
 ## Tables

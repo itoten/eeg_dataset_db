@@ -8,7 +8,8 @@ description: Maintains the EEG dataset database, a git repository of CSV tables 
 The DB follows `ser_dataset_db` (same maintainer): same mission, five principles
 (verifiability, coverage, currency, transparency, neutrality) and rules. Read `README.md` first,
 then `docs/discussions/0002-align-with-ser-principles.md` (what was carried over and why).
-Run `python3 tools/validate.py`; it must end with `0 error(s)`.
+Run `python3 tools/validate.py`; it must end with `0 error(s)`. On a new machine, start from
+`docs/handoff.md` (setup, environment variables, current state, open decisions).
 
 ## Rules (from ser_dataset_db)
 
@@ -35,6 +36,21 @@ Run `python3 tools/validate.py`; it must end with `0 error(s)`.
 10. **Public-ready**: no personal names (say "the project maintainer"), e-mail addresses or
     machine-specific paths in files or commits. BIDS `Authors` fields hold e-mails: never copy them.
 11. **Stay within the request.** Design changes only when the maintainer asks.
+
+## Repository sites
+
+Zenodo, figshare, OSF, Kaggle, Dryad and the rest must not be burdened. In 2026-11 zenodo.org
+refused this network for days after scripts broke its rules, and Kaggle answered 403 even with
+a token after about 400 requests.
+
+- Read each site's developer rules (rate limits, User-Agent, bulk access) before writing a script.
+- Use the API only; never scrape HTML or drive a headless browser. Send an identifying
+  User-Agent with the contact from an environment variable (`ZENODO_CONTACT`, `POLITE_CONTACT`).
+- Stay well under the published limits, in total across processes; read `X-RateLimit-*`.
+- On 403 or 429 stop, do not retry; `polite.py` pauses the host (Kaggle 24 h, others 1 h).
+- Save what was fetched and never fetch it twice. Reviewers read the saved copies, not the site.
+- For bulk needs use the site's bulk route (Zenodo's monthly dump, OAI-PMH, DataCite).
+- Go through `tools/harvest/zenodo_client.py` (Zenodo) or `tools/harvest/polite.py` (other APIs).
 
 ## Workflows
 
