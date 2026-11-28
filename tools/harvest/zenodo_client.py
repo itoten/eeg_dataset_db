@@ -78,8 +78,10 @@ def record(rid, refresh=False):
     return d
 
 
-def download(url, dest):
-    """Stream one /api/exporter file to dest (continuing a dest.part if there is one); same pacing and stop rules as get()."""
+def download(url, dest, size):
+    """Stream one /api/exporter file of `size` bytes to dest, continuing a dest.part if there is one.
+
+    Same stop rules as get(). Returns True when complete; a connection that ends early leaves dest.part for the next call."""
     assert url.startswith("https://zenodo.org/api/exporter/"), url
     STATE.mkdir(parents=True, exist_ok=True)
     if time.time() < blocked_until():
@@ -100,4 +102,7 @@ def download(url, dest):
             (STATE / ".blocked_until").write_text(str(time.time() + PAUSE))
             raise Blocked(f"{e.code} from zenodo.org; paused for {PAUSE // 60} min") from e
         raise
+    if part.stat().st_size != size:
+        return False
     part.rename(dest)
+    return True
