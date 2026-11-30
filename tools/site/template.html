@@ -80,6 +80,14 @@ h1 { font: 650 clamp(26px, 4vw, 38px)/1.15 var(--f-display); margin: 0; text-wra
 .opt .ids { display: block; font: 10.5px/1.35 var(--f-mono); color: var(--muted); margin-top: 1px; }
 .opt .n { font: 12px var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
 .opt.zero { color: var(--muted); opacity: .55; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; }
+.presets .plabel { font: 600 12px var(--f-body); color: var(--muted); }
+.presets select, .presets input { font: 14px var(--f-body); color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 6px 9px; min-width: 0; }
+.presets select { flex: 0 1 280px; } .presets input { flex: 0 1 220px; }
+.pedit { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pbtn { font: 500 13px var(--f-body); color: var(--accent); background: var(--panel); border: 1px solid var(--accent); border-radius: 5px; padding: 6px 12px; cursor: pointer; }
+.pbtn:disabled { opacity: .5; cursor: default; } .pbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pmsg { font-size: 12px; color: var(--muted); }
 .bulk { display: flex; gap: 14px; padding: 0 4px 6px; }
 .rng { display: flex; align-items: center; gap: 6px; padding-bottom: 12px; } .rng select { flex: 1 1 0; padding: 6px 8px; font-size: 13px; }
 .ffoot { padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
@@ -200,6 +208,17 @@ footer { color: var(--muted); font-size: 12px; display: grid; gap: 4px; max-widt
     <select id="sort" aria-label="Sort"></select>
     <span class="count" id="count"></span>
   </section>
+  <div class="presets" id="presets" hidden>
+    <span class="plabel" id="p-l"></span>
+    <select id="p-sel" aria-labelledby="p-l"></select>
+    <button type="button" class="pbtn" id="p-load"></button>
+    <span class="pedit" id="p-edit" hidden>
+      <input id="p-name" type="text" maxlength="80" autocomplete="off">
+      <button type="button" class="pbtn" id="p-save"></button>
+      <button type="button" class="link" id="p-del"></button>
+    </span>
+    <span class="pmsg" id="p-msg" role="status"></span>
+  </div>
   <div class="active" id="active" hidden></div>
 
   <div class="browse">
@@ -262,7 +281,9 @@ const L = {
       chnames: "電極(チャネル)の名前の一覧が登録されている。電極の位置をそろえて使いたいときに要る", tasks: "記録中に被験者が行った課題の説明が登録されている",
       agesex: "被験者の年齢(範囲か平均)、または男女の人数が、資料に書かれている", quality: "インピーダンス、不良チャネルの印、アーチファクトの印など、記録の品質についての情報を配布元が出している" },
     ids_show: "含まれるライセンスを見る", ids_hide: "ライセンス名を隠す",
-    any_min: "下限なし", any_max: "上限なし", range_hint: "値が書かれていないデータセットは除きます", data_h: "データの中身", sel_all: "すべて選ぶ", sel_none: "すべて外す", n_sel: n => `${n} 項目を選択`,
+    any_min: "下限なし", any_max: "上限なし", range_hint: "値が書かれていないデータセットは除きます", data_h: "データの中身", p_h: "保存した条件", p_load: "読み込む", p_none: "(まだありません)", p_name: "名前", p_save: "今の条件を保存", p_del: "選んだものを消す", p_del_again: "もう一度押すと消えます",
+    p_saved: n => `「${n}」を保存しました`, p_loaded: n => `「${n}」を読み込みました`, p_deleted: n => `「${n}」を消しました`, p_need_name: "名前を入れてください", p_denied: "保存できるのは、このページを編集できる人だけです",
+    p_quota: "保存できる数の上限です。使わないものを消してください", p_err: "保存した条件を読み込めませんでした", p_slow: "保存した条件をまだ読み込めていません", p_fail: "うまくいきませんでした。もう一度試してください", sel_all: "すべて選ぶ", sel_none: "すべて外す", n_sel: n => `${n} 項目を選択`,
     fac: { paper: "論文で使われたデータ", pub: "論文の掲載先(PubMed)", jfield: "ジャーナルの分野", jq: "ジャーナルの四分位(SCImago)", tier: "入手のしやすさ", mod: "信号の種類(モダリティ)", par: "課題(パラダイム)", dom: "研究分野", subj: "被験者数", hours: "合計時間 (h)", hps: "1人あたりの計測時間 (h・資料に書かれた値)", hpc: "1人あたりの計測時間 (h・合計時間÷被験者数の計算値)", dps: "1人あたりの計測日数", nch: "EEG チャネル数",
       fs: "サンプリング周波数 (Hz)", gb: "サイズ (GB)", mont: "電極配置", maker: "計測機器のメーカー", elec: "電極の種類", ann: "ラベル・アノテーション", cond: "被験者",
       repo: "リポジトリ", licfam: "ライセンスの種類", licx: "ライセンスの条件で除く", lic: "ライセンス(個別)", com: "商用利用", feat: "こだわり条件" },
@@ -323,7 +344,9 @@ const L = {
       chnames: "The list of electrode (channel) names is registered; needed to align electrode positions", tasks: "A description of what participants did during recording is registered",
       agesex: "The documents state the participants' age (range or mean) or the numbers of women and men", quality: "The provider gives information on recording quality: impedances, bad-channel marks, artifact marks and the like" },
     ids_show: "Show the licenses in each group", ids_hide: "Hide license names",
-    any_min: "No minimum", any_max: "No maximum", range_hint: "Datasets that do not state the value are left out", data_h: "What the release holds", sel_all: "Select all", sel_none: "Clear", n_sel: n => `${n} selected`,
+    any_min: "No minimum", any_max: "No maximum", range_hint: "Datasets that do not state the value are left out", data_h: "What the release holds", p_h: "Saved filters", p_load: "Load", p_none: "(none yet)", p_name: "Name", p_save: "Save current filters", p_del: "Delete selected", p_del_again: "Press again to delete",
+    p_saved: n => `Saved "${n}"`, p_loaded: n => `Loaded "${n}"`, p_deleted: n => `Deleted "${n}"`, p_need_name: "Enter a name", p_denied: "Only people who can edit this page can save",
+    p_quota: "No room for more; delete ones you no longer use", p_err: "Could not read the saved filters", p_slow: "The saved filters have not loaded yet", p_fail: "That did not work; try again", sel_all: "Select all", sel_none: "Clear", n_sel: n => `${n} selected`,
     fac: { paper: "Used in a paper", pub: "Paper venue (PubMed)", jfield: "Journal field", jq: "Journal quartile (SCImago)", tier: "Ease of access", mod: "Signals (modality)", par: "Task (paradigm)", dom: "Research domain", subj: "Subjects", hours: "Total hours", hps: "Hours per participant (stated in the documents)", hpc: "Hours per participant (computed: total hours / subjects)", dps: "Days recorded per participant", nch: "EEG channels",
       fs: "Sampling rate (Hz)", gb: "Size (GB)", mont: "Montage", maker: "Device maker", elec: "Electrode type", ann: "Labels and annotations", cond: "Participants",
       repo: "Repository", licfam: "License family", licx: "Leave out by license terms", lic: "License (exact)", com: "Commercial use", feat: "Must have" },
@@ -429,6 +452,7 @@ function applyLang() {
   document.getElementById("q").placeholder = T().search;
   document.getElementById("open-f-l").textContent = T().filter_btn; document.getElementById("fh").textContent = T().filter_h;
   document.getElementById("f-clear").textContent = T().clear; document.getElementById("f-close").textContent = T().close;
+  renderPresets();
   document.getElementById("sort").innerHTML = Object.entries(T().sorts).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
   document.getElementById("sort").value = state.sort[0] in T().sorts ? state.sort[0] : "subj";
   const groups = []; COLS.forEach(c => { const last = groups[groups.length - 1]; if (last && last[0] === c.g) last[1]++; else groups.push([c.g, 1]); });
@@ -651,6 +675,62 @@ function closeD() { drawer.hidden = true; scrim.hidden = true; state.open = null
 drawer.addEventListener("click", e => { if (e.target.id === "close") closeD(); const a = e.target.closest("[data-open]"); if (a) { e.preventDefault(); drawer.scrollTop = 0; openD(a.dataset.open); } });
 scrim.addEventListener("click", closeD);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !drawer.hidden) closeD(); });
+
+// Saved filters: kept in the artifact's db (collection "presets"), so they survive rebuilding the page.
+// Everyone who can open the page may load them; only editors may save or delete (the db rules say so too).
+const PRESETS = { db: null, list: [], canEdit: false, delArmed: false };
+const pMsg = s => { document.getElementById("p-msg").textContent = s || ""; };
+const snapState = () => ({
+  f: Object.fromEntries(Object.entries(state.f).filter(([, s]) => s.size).map(([k, s]) => [k, [...s]])),
+  r: Object.fromEntries(Object.entries(state.r).filter(([, r]) => r && (r[0] !== "" || r[1] !== ""))),
+  all: state.all, q: state.q, sort: state.sort });
+function applyPreset(p) {
+  const s = p.state || {};
+  state.f = {}; for (const [k, v] of Object.entries(s.f || {})) if ((CHECK[k] || k === "licx") && Array.isArray(v)) state.f[k] = new Set(v.map(String));
+  state.r = {}; for (const [k, v] of Object.entries(s.r || {})) if (RANGE[k] && Array.isArray(v)) state.r[k] = [String(v[0] ?? ""), String(v[1] ?? "")];
+  state.all = !!s.all; state.q = typeof s.q === "string" ? s.q : ""; document.getElementById("q").value = state.q;
+  if (Array.isArray(s.sort) && s.sort[0] in T().sorts) { state.sort = [s.sort[0], s.sort[1] === 1 ? 1 : -1]; document.getElementById("sort").value = state.sort[0]; }
+  state.shown = 100; render();
+}
+function renderPresets() {
+  const box = document.getElementById("presets"); if (!PRESETS.db) { box.hidden = true; return; }
+  const t = T(); box.hidden = false;
+  document.getElementById("p-l").textContent = t.p_h; document.getElementById("p-load").textContent = t.p_load;
+  document.getElementById("p-save").textContent = t.p_save; document.getElementById("p-name").placeholder = t.p_name;
+  document.getElementById("p-del").textContent = PRESETS.delArmed ? t.p_del_again : t.p_del;
+  const sel = document.getElementById("p-sel"), keep = sel.value; sel.textContent = "";
+  const list = [...PRESETS.list].sort((a, b) => a.name.localeCompare(b.name));
+  if (!list.length) { const o = document.createElement("option"); o.value = ""; o.textContent = t.p_none; sel.append(o); }
+  for (const p of list) { const o = document.createElement("option"); o.value = p.id; o.textContent = p.saved_on ? `${p.name}(${p.saved_on})` : p.name; sel.append(o); }
+  if (list.some(p => p.id === keep)) sel.value = keep;
+  document.getElementById("p-load").disabled = !list.length; document.getElementById("p-del").hidden = !list.length;
+  document.getElementById("p-edit").hidden = !PRESETS.canEdit;
+}
+const pickedPreset = () => PRESETS.list.find(p => p.id === document.getElementById("p-sel").value);
+const pFail = e => { const c = e && e.code; if (c === "invalid_argument") { PRESETS.canEdit = false; renderPresets(); pMsg(T().p_denied); } else pMsg(c === "quota_exceeded" ? T().p_quota : T().p_fail); };
+document.getElementById("p-load").addEventListener("click", () => { const p = pickedPreset(); if (p) { applyPreset(p); pMsg(T().p_loaded(p.name)); } });
+document.getElementById("p-sel").addEventListener("change", () => { PRESETS.delArmed = false; renderPresets(); });
+document.getElementById("p-save").addEventListener("click", async e => {
+  const name = document.getElementById("p-name").value.trim(); if (!name) { pMsg(T().p_need_name); return; }
+  const body = { name, state: snapState(), saved_on: new Date().toISOString().slice(0, 10) };
+  const same = PRESETS.list.find(p => p.name === name); e.target.disabled = true;
+  try { await (same ? PRESETS.db.collection("presets").doc(same.id).set(body) : PRESETS.db.collection("presets").add(body));
+    document.getElementById("p-name").value = ""; pMsg(T().p_saved(name)); } catch (err) { pFail(err); } finally { e.target.disabled = false; } });
+document.getElementById("p-del").addEventListener("click", async () => {
+  const p = pickedPreset(); if (!p) return;
+  if (!PRESETS.delArmed) { PRESETS.delArmed = true; renderPresets(); return; }
+  PRESETS.delArmed = false; renderPresets();
+  try { await PRESETS.db.collection("presets").doc(p.id).delete(); pMsg(T().p_deleted(p.name)); } catch (err) { pFail(err); } });
+(async () => {
+  const db = await (window.claude && window.claude.use ? window.claude.use("db") : null); if (!db) return;
+  const user = await window.claude.use("user"); PRESETS.canEdit = user ? await user.canEdit().catch(() => false) : false;
+  PRESETS.db = db; renderPresets();
+  let timer = setTimeout(() => pMsg(T().p_slow), 10000);
+  db.collection("presets").onSnapshot(snap => {
+    if (!snap.metadata.fromCache && timer) { clearTimeout(timer); timer = null; if (document.getElementById("p-msg").textContent === T().p_slow) pMsg(""); }
+    PRESETS.list = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => typeof p.name === "string" && p.state && typeof p.state === "object"); renderPresets();
+  }, () => { if (timer) clearTimeout(timer); timer = null; pMsg(T().p_err); });
+})();
 
 applyLang();
 const h = decodeURIComponent(location.hash.slice(1)); if (h && byId[h]) openD(h);
