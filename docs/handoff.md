@@ -38,7 +38,7 @@
 
    トークンは圧縮ファイルに入れていない。maintainer が自分で写すか、新しく作る。
 
-4. 共有ページ: https://claude.ai/artifact/E1aT4miDuEZVVG7j6ns57V(v32)。`data/` を変えたら
+4. 共有ページ: https://claude.ai/artifact/E1aT4miDuEZVVG7j6ns57V(v33)。`data/` を変えたら
    `python3 tools/site/build.py` で `cache/site/index.html` を作り直し、この URL に publish する
    (別の会話からは URL を `url` に渡す。渡さないと別のページができてしまう)。
 
@@ -59,10 +59,9 @@
 
 ## 3. maintainer の判断待ち
 
-1. **SCImago の CSV**: scimagojr.com はスクリプトからの取得を 403 で拒否する。ブラウザで
-   年ごとの CSV を落として `cache/journals/scimagojr_<年>.csv` に置けば、
-   `python3 tools/harvest/sjr_import.py` で Q1 の絞り込みが使えるようになる。
-   専門家の言う Q1 が SJR(SCImago)か JCR(Clarivate、有料)かも確認が要る。
+1. **Q1 の意味**: SCImago の 2025 年版を取り込んだ(2026-11-30、175 誌中 164 誌、Q1 は 124 誌)。
+   専門家の言う Q1 が SJR(SCImago)か JCR(Clarivate、有料)かは未確認。新しい年の CSV は
+   ブラウザで落として `cache/journals/scimagojr_<年>.csv` に置き、`python3 tools/harvest/sjr_import.py` に渡す。
 2. (2026-11-30 に決定)1 人あたりの時間は合計時間÷被験者数で見る。「5日以上」は「収録が 5 日以上に
    わたる」と暫定で読む。どちらも `docs/plans/0003-selection-criteria-filters.md` の §3。
 3. **Kaggle の再開**(残り 243 件)。
