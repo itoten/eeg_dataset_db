@@ -27,7 +27,8 @@ DATASET_FIELDS = {"n_subjects_reported": "int", "hours_reported": "num", "hours_
 # per-participant durations: the quote holds the number in the unit the document uses; the DB keeps hours (days for days)
 NOT_STATED_OK = {"hours_reported": "the total recording time", "hours_per_subject_reported": "the recording time per participant",
                  "days_per_subject_reported": "over how many days each participant was recorded"}
-DURATION_UNITS = {"hours_per_subject_reported": {"second": 1 / 3600, "minute": 1 / 60, "hour": 1, "day": 24, "night": 8}, "days_per_subject_reported": {"day": 1, "week": 7, "night": 1}}
+DURATION_UNITS = {"hours_reported": {"second": 1 / 3600, "minute": 1 / 60, "hour": 1, "day": 24},
+                  "hours_per_subject_reported": {"second": 1 / 3600, "minute": 1 / 60, "hour": 1, "day": 24, "night": 8}, "days_per_subject_reported": {"day": 1, "week": 7, "night": 1}}
 SETUP_FIELDS = {"device_manufacturer": "text", "device_model": "text", "electrode_type": "enum", "n_channels_eeg": "int", "montage_system": "enum",
                 "reference": "text", "ground": "text", "sampling_rate_hz": "num", "line_freq_hz": "int", "hardware_filter": "text"}
 GROUP_FIELDS = {"n_subjects": "int", "condition": "enum", "diagnosis": "text", "age_min": "num", "age_max": "num", "age_mean": "num", "age_sd": "num",
@@ -333,7 +334,8 @@ def main():
                 continue
             if not check(did, fld, url, q):
                 continue
-            conv = DURATION_UNITS.get(fld, {}).get(str(fct.get("unit", "")).lower().rstrip("s"))
+            # a total stated in minutes ("1260 minutes of EEG data") must not be stored as hours; no unit means hours
+            conv = DURATION_UNITS.get(fld, {}).get(str(fct.get("unit") or ("hour" if fld == "hours_reported" else "")).lower().rstrip("s"))
             if fld in DURATION_UNITS and conv is None:
                 rep["rejected"].append({"dataset_id": did, "what": fld, "why": f"unit '{fct.get('unit')}' not accepted"})
                 continue
