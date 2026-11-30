@@ -25,6 +25,8 @@ import zenodo_client  # noqa: E402
 PAGES = ROOT / "cache/audit/pages"
 DATASET_FIELDS = {"n_subjects_reported": "int", "hours_reported": "num", "hours_per_subject_reported": "num", "days_per_subject_reported": "num", "modalities": "enum", "domains": "enum", "year_published": "int", "license_spdx": "enum"}
 # per-participant durations: the quote holds the number in the unit the document uses; the DB keeps hours (days for days)
+NOT_STATED_OK = {"hours_reported": "the total recording time", "hours_per_subject_reported": "the recording time per participant",
+                 "days_per_subject_reported": "over how many days each participant was recorded"}
 DURATION_UNITS = {"hours_per_subject_reported": {"second": 1 / 3600, "minute": 1 / 60, "hour": 1, "day": 24, "night": 8}, "days_per_subject_reported": {"day": 1, "week": 7, "night": 1}}
 SETUP_FIELDS = {"device_manufacturer": "text", "device_model": "text", "electrode_type": "enum", "n_channels_eeg": "int", "montage_system": "enum",
                 "reference": "text", "ground": "text", "sampling_rate_hz": "num", "line_freq_hz": "int", "hardware_filter": "text"}
@@ -298,17 +300,21 @@ def main():
                 R.ev("content_class", cls, src_for(R, B, c["url"], record_primary), " ".join(str(c["quote"]).split()[:25]), "claude")
                 break
         p = it.get("paper") or {}
+        paper_sid = None
         if p.get("doi") and p.get("read") in ("full_text", "abstract_only"):
             doi = re.sub(r"^https?://(dx\.)?doi\.org/", "", p["doi"]).strip()
             url = "https://doi.org/" + doi
             ex = next((x for x in B.db["sources"][1] if x["doi"].lower() == doi.lower()), None)
             if ex:
                 R.link(ex["source_id"], "paper" if ex["kind"] == "paper" else "other")
+                paper_sid = ex["source_id"]
             else:
                 sid = R.source(f"{did}_paper_a", url, "paper", "authors", doi=doi, title=" ".join(str(p.get("title", "")).split()),
                                identity_basis="Named by the dataset's record or README as the dataset's paper (audit reviewer)", note="Added during the 2026-11 audit")
                 R.link(sid, "paper")
+                paper_sid = sid
         setup_rows = {r["setup_id"]: r for r in B.db["acquisition_setups"][1] if r["dataset_id"] == did}
+        stated = set()
         for fct in it.get("facts", []):
             fld, val, url, q = fct.get("field"), fct.get("value"), fct.get("url"), fct.get("quote")
             scope = (fct.get("scope") or "").lower()
@@ -352,8 +358,21 @@ def main():
                     R.conflicting(key, v, sid, loc, "claude", f"Audit reviewer; scope: {scope or 'not given'}")
                 else:
                     R.ev(key, v, sid, loc, "claude", f"Audit reviewer; scope: {scope or 'not given'}")
+                stated.add(fld)
             except SystemExit as e:
                 rep["rejected"].append({"dataset_id": did, "what": fld, "why": str(e)})
+        # "unknown" = the whole source was read and does not state it (rule 5): only for a paper read in full,
+        # only for an empty cell, and only when no quote for that field was accepted from this reviewer
+        for fld in it.get("not_stated", []):
+            if fld not in NOT_STATED_OK:
+                continue
+            if p.get("read") != "full_text" or not paper_sid:
+                rep["rejected"].append({"dataset_id": did, "what": f"not_stated {fld}", "why": "the paper was not read in full"})
+                continue
+            if fld in stated or have[did].get(fld, ""):
+                continue
+            R.ev(fld, "unknown", paper_sid, "", "claude", f"Audit reviewer read the paper's full text and the record; neither states {NOT_STATED_OK[fld]}")
+            rep["accepted"].append({"dataset_id": did, "what": f"not_stated {fld}", "url": p.get("doi", ""), "quote": "", "why": ""})
         tasks = {t["task_id"]: t for t in B.db["tasks"][1] if t["dataset_id"] == did}
         for t in it.get("tasks", []):
             if not check(did, "task", t.get("url"), t.get("quote")):

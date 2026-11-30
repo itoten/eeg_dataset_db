@@ -16,6 +16,11 @@ statement of:
 - hours_reported: total hours of the whole dataset, if the documents state it (scope: whole dataset).
 - n_subjects_reported: only if it is still missing in the batch item and a document states it (whole dataset).
 
+When you have read the paper's full text (`"paper": {..., "read": "full_text"}`) and the record and found no
+statement for a field, list it in `"not_stated": ["hours_reported", "hours_per_subject_reported",
+"days_per_subject_reported"]` (only those you looked for and did not find). Do not list a field when you could
+read only the abstract or the paper would not open: then just give nothing for it.
+
 Rules: a fact rests on a sentence that states it; never compute one from a file size, a sampling rate, file
 counts, or the number of trials; never divide a total by a number of subjects. If the documents do not state
 it, give no fact for that field (silence is a good answer). Never send requests to zenodo.org (read
