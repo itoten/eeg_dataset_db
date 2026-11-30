@@ -38,7 +38,7 @@
 
    トークンは圧縮ファイルに入れていない。maintainer が自分で写すか、新しく作る。
 
-4. 共有ページ: https://claude.ai/artifact/E1aT4miDuEZVVG7j6ns57V(v37)。`data/` を変えたら
+4. 共有ページ: https://claude.ai/artifact/E1aT4miDuEZVVG7j6ns57V(v38)。`data/` を変えたら
    `python3 tools/site/build.py` で `cache/site/index.html` を作り直し、この URL に publish する
    (別の会話からは URL を `url` に渡す。渡さないと別のページができてしまう)。
    保存した絞り込みは、ページではなくその artifact の db(`presets`)にあるので、作り直しても消えない。
