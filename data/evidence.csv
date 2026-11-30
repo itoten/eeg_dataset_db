@@ -31618,6 +31618,9 @@ nm000177/acquisition_setups:main.reference/02,nm000177,acquisition_setups:main.r
 nm000177/acquisition_setups:main.sampling_rate_hz/01,nm000177,acquisition_setups:main.sampling_rate_hz,512,nm000177_nemar,sampling_frequency,2026-11-14,script,current,
 nm000177/acquisition_setups:main.sampling_rate_hz/02,nm000177,acquisition_setups:main.sampling_rate_hz,512,nm000177_docad4f88,Physiological activity was recorded from 22 EEG and 3 electrooculogram (EOG) channels at 512 Hz,2026-11-16,claude,current,Audit reviewer; scope: not given
 nm000177/content_class/01,nm000177,content_class,eeg_signals,nm000177_doc47a929,"A longitudinal motor imagery EEG dataset from 18 BCI-naive participants recorded across six sessions (one offline, five online) with 22 EEG channels at 512 Hz.",2026-11-16,claude,current,
+nm000177/days_per_subject_reported/01,nm000177,days_per_subject_reported,unknown,nm000177_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states over how many days each participant was recorded
+nm000177/hours_per_subject_reported/01,nm000177,hours_per_subject_reported,unknown,nm000177_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the recording time per participant
+nm000177/hours_reported/01,nm000177,hours_reported,unknown,nm000177_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the total recording time
 nm000177/is_bids/01,nm000177,is_bids,true,nm000177_nemar,bids_version 1.9.0,2026-11-14,script,current,
 nm000177/license_spdx/01,nm000177,license_spdx,CC-BY-4.0,nm000177_nemar,License: CC-BY-4.0,2026-11-14,script,current,
 nm000177/modalities/01,nm000177,modalities,scalp_eeg,nm000177_nemar,recording modalities: eeg,2026-11-14,script,superseded,superseded by nm000177/modalities/02
