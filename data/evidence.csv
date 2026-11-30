@@ -12598,6 +12598,7 @@ ds006465/acquisition_setups:main.n_channels_eeg/02,ds006465,acquisition_setups:m
 ds006465/acquisition_setups:main.sampling_rate_hz/01,ds006465,acquisition_setups:main.sampling_rate_hz,500,ds006465_sidecar,SamplingFrequency,2026-11-14,script,current,
 ds006465/acquisition_setups:main.sampling_rate_hz/02,ds006465,acquisition_setups:main.sampling_rate_hz,500,ds006465_doc13243d,Neuracle data downsampled to 500 Hz.,2026-11-16,claude,current,"Audit reviewer; scope: distributed data, neuracle subjects (sub 16-20)"
 ds006465/content_class/01,ds006465,content_class,eeg_signals,ds006465_doc13243d,The dataset comprises EEG recordings from 20 participants completing four experimental blocks within one day,2026-11-16,claude,current,
+ds006465/hours_per_subject_reported/01,ds006465,hours_per_subject_reported,1.5,ds006465_doc13243d,The total experimental duration per participant was approximately 1.5 hours.,2026-11-30,claude,current,Audit reviewer; scope: per participant
 ds006465/hours_reported/01,ds006465,hours_reported,unknown,ds006465_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the total recording time
 ds006465/is_bids/01,ds006465,is_bids,true,ds006465_record,dataset_description.json BIDSVersion 1.7.0,2026-11-14,script,current,
 ds006465/license_spdx/01,ds006465,license_spdx,CC0-1.0,ds006465_record,License: CC0,2026-11-14,script,current,
