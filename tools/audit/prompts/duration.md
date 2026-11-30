@@ -16,6 +16,8 @@ statement of:
 - hours_reported: total hours of the whole dataset, if the documents state it (scope: whole dataset).
 - n_subjects_reported: only if it is still missing in the batch item and a document states it (whole dataset).
 
+Always give the `paper` object for every dataset whose record or README names a paper (doi, title, url, and
+`read`: full_text, abstract_only or not_open), as REVIEWER.md shows.
 When you have read the paper's full text (`"paper": {..., "read": "full_text"}`) and the record and found no
 statement for a field, list it in `"not_stated": ["hours_reported", "hours_per_subject_reported",
 "days_per_subject_reported"]` (only those you looked for and did not find). Do not list a field when you could
