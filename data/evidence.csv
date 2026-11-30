@@ -1759,6 +1759,7 @@ ds002720/acquisition_setups:main.sampling_rate_hz/01,ds002720,acquisition_setups
 ds002720/acquisition_setups:main.sampling_rate_hz/02,ds002720,acquisition_setups:main.sampling_rate_hz,1000,ds002720_doc0f8f40,The sampling rate is 1 kHz,2026-11-15,claude,current,Audit reviewer; scope: not given
 ds002720/content_class/01,ds002720,content_class,eeg_signals,ds002720_doc0f8f40,The dataset contains the electroencephalogram (EEG) data from 19 healthy participants,2026-11-16,claude,current,
 ds002720/days_per_subject_reported/01,ds002720,days_per_subject_reported,unknown,ds002720_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states over how many days each participant was recorded
+ds002720/hours_per_subject_reported/01,ds002720,hours_per_subject_reported,1,ds002720_doc15b568,The data comprises approximately 1 hour of EEG recordings per participant.,2026-11-30,claude,current,Audit reviewer; scope: not given
 ds002720/hours_reported/01,ds002720,hours_reported,unknown,ds002720_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the total recording time
 ds002720/is_bids/01,ds002720,is_bids,true,ds002720_record,dataset_description.json BIDSVersion 1.0.2,2026-11-14,script,current,
 ds002720/license_spdx/01,ds002720,license_spdx,CC0-1.0,ds002720_record,License: CC0,2026-11-14,script,current,
@@ -1789,6 +1790,7 @@ ds002721/acquisition_setups:main.sampling_rate_hz/02,ds002721,acquisition_setups
 ds002721/content_class/01,ds002721,content_class,eeg_signals,ds002721_doc514e2d,The dataset contains unprocessed EEG data from all 31 participants,2026-11-16,claude,current,
 ds002721/days_per_subject_reported/01,ds002721,days_per_subject_reported,unknown,ds002720_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states over how many days each participant was recorded
 ds002721/domains/01,ds002721,domains,emotion,ds002721_doc514e2d,investigate the EEG neural correlates of music-induced emotion,2026-11-15,claude,current,Audit reviewer; scope: not given
+ds002721/hours_per_subject_reported/01,ds002721,hours_per_subject_reported,0.75,ds002720_doc15b568,EEG (approximately 45 mins in total per participant) was recorded from 19 channels,2026-11-30,claude,current,Audit reviewer; scope: not given
 ds002721/hours_reported/01,ds002721,hours_reported,unknown,ds002720_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the total recording time
 ds002721/is_bids/01,ds002721,is_bids,true,ds002721_record,dataset_description.json BIDSVersion 1.0.2,2026-11-14,script,current,
 ds002721/license_spdx/01,ds002721,license_spdx,CC0-1.0,ds002721_record,License: CC0,2026-11-14,script,current,
