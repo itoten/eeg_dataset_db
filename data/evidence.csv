@@ -10929,6 +10929,7 @@ ds005662/acquisition_setups:main.sampling_rate_hz/01,ds005662,acquisition_setups
 ds005662/acquisition_setups:main.sampling_rate_hz/02,ds005662,acquisition_setups:main.sampling_rate_hz,2048,ds005662_doc08c5ef,EEG data were continuously recorded using a 64-channel BioSemi Active-Two system at a sampling rate of 2048 Hz,2026-11-16,claude,current,Audit reviewer; scope: not given
 ds005662/content_class/01,ds005662,content_class,eeg_signals,ds005662_doc08c5ef,EEG data were continuously recorded using a 64-channel BioSemi Active-Two system at a sampling rate of 2048 Hz,2026-11-16,claude,current,
 ds005662/days_per_subject_reported/01,ds005662,days_per_subject_reported,unknown,ds005662_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states over how many days each participant was recorded
+ds005662/hours_per_subject_reported/01,ds005662,hours_per_subject_reported,0.916667,ds005662_doc08c5ef,The whole task lasted approximately 55 minutes.,2026-11-30,claude,current,Audit reviewer; scope: whole dataset
 ds005662/hours_reported/01,ds005662,hours_reported,unknown,ds005662_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the total recording time
 ds005662/is_bids/01,ds005662,is_bids,true,ds005662_record,dataset_description.json BIDSVersion 1.0.0,2026-11-14,script,current,
 ds005662/license_spdx/01,ds005662,license_spdx,CC0-1.0,ds005662_record,License: CC0,2026-11-14,script,current,
