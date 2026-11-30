@@ -80,6 +80,7 @@ h1 { font: 650 clamp(26px, 4vw, 38px)/1.15 var(--f-display); margin: 0; text-wra
 .opt .ids { display: block; font: 10.5px/1.35 var(--f-mono); color: var(--muted); margin-top: 1px; }
 .opt .n { font: 12px var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
 .opt.zero { color: var(--muted); opacity: .55; }
+.bulk { display: flex; gap: 14px; padding: 0 4px 6px; }
 .rng { display: flex; align-items: center; gap: 6px; padding-bottom: 12px; } .rng select { flex: 1 1 0; padding: 6px 8px; font-size: 13px; }
 .ffoot { padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
 .primary { width: 100%; font: 650 15px var(--f-body); color: var(--panel); background: var(--accent); border: 0; border-radius: 6px; padding: 12px; cursor: pointer; }
@@ -261,12 +262,12 @@ const L = {
       chnames: "電極(チャネル)の名前の一覧が登録されている。電極の位置をそろえて使いたいときに要る", tasks: "記録中に被験者が行った課題の説明が登録されている",
       agesex: "被験者の年齢(範囲か平均)、または男女の人数が、資料に書かれている", quality: "インピーダンス、不良チャネルの印、アーチファクトの印など、記録の品質についての情報を配布元が出している" },
     ids_show: "含まれるライセンスを見る", ids_hide: "ライセンス名を隠す",
-    any_min: "下限なし", any_max: "上限なし", range_hint: "値が書かれていないデータセットは除きます", data_h: "データの中身",
+    any_min: "下限なし", any_max: "上限なし", range_hint: "値が書かれていないデータセットは除きます", data_h: "データの中身", sel_all: "すべて選ぶ", sel_none: "すべて外す", n_sel: n => `${n} 項目を選択`,
     fac: { paper: "論文で使われたデータ", pub: "論文の掲載先(PubMed)", jfield: "ジャーナルの分野", jq: "ジャーナルの四分位(SCImago)", tier: "入手のしやすさ", mod: "信号の種類(モダリティ)", par: "課題(パラダイム)", dom: "研究分野", subj: "被験者数", hours: "合計時間 (h)", hps: "1人あたりの計測時間 (h・資料に書かれた値)", hpc: "1人あたりの計測時間 (h・合計時間÷被験者数の計算値)", dps: "1人あたりの計測日数", nch: "EEG チャネル数",
       fs: "サンプリング周波数 (Hz)", gb: "サイズ (GB)", mont: "電極配置", maker: "計測機器のメーカー", elec: "電極の種類", ann: "ラベル・アノテーション", cond: "被験者",
       repo: "リポジトリ", licfam: "ライセンスの種類", licx: "ライセンスの条件で除く", lic: "ライセンス(個別)", com: "商用利用", feat: "こだわり条件" },
     sorts: { subj: "被験者数が多い順", hours: "合計時間が長い順", nch: "チャネル数が多い順", fs: "サンプリングが高い順", gb: "サイズが大きい順", year: "公開年が新しい順", name: "名前順" },
-    val: { pub: { pubmed: "PubMed の番号あり", nopmid: "PubMed の番号なし(OpenAlex に無い)", nodoi: "論文の DOI が未登録", nopaper: "論文の登録なし" }, mod: { scalp_eeg: "頭皮 EEG", ear_eeg: "耳 EEG", ieeg: "頭蓋内 EEG(ECoG・SEEG を含む)", ieeg_ecog: "頭蓋内 EEG: 皮質脳波 (ECoG)", ieeg_seeg: "頭蓋内 EEG: 定位脳波 (SEEG)", psg: "睡眠ポリグラフ", meg: "MEG", eog: "眼電図", ecg: "心電図", emg: "筋電図", eye_tracking: "視線計測", fnirs: "fNIRS", fmri: "fMRI", eda: "皮膚電気", respiration: "呼吸", video: "映像", audio: "音声", other_physiological: "その他の生体信号" },
+    val: { jfield: { "": "分類なし(ジャーナルが未登録)" }, pub: { pubmed: "PubMed の番号あり", nopmid: "PubMed の番号なし(OpenAlex に無い)", nodoi: "論文の DOI が未登録", nopaper: "論文の登録なし" }, mod: { scalp_eeg: "頭皮 EEG", ear_eeg: "耳 EEG", ieeg: "頭蓋内 EEG(ECoG・SEEG を含む)", ieeg_ecog: "頭蓋内 EEG: 皮質脳波 (ECoG)", ieeg_seeg: "頭蓋内 EEG: 定位脳波 (SEEG)", psg: "睡眠ポリグラフ", meg: "MEG", eog: "眼電図", ecg: "心電図", emg: "筋電図", eye_tracking: "視線計測", fnirs: "fNIRS", fmri: "fMRI", eda: "皮膚電気", respiration: "呼吸", video: "映像", audio: "音声", other_physiological: "その他の生体信号" },
       par: { resting_eyes_open: "安静(開眼)", resting_eyes_closed: "安静(閉眼)", resting_unspecified: "安静", motor_imagery: "運動想起", motor_execution: "運動実行", p300_erp: "P300", ssvep: "SSVEP", auditory_erp: "聴覚 ERP", visual_erp: "視覚 ERP", emotion_induction: "感情喚起", imagined_speech: "発話想起", overt_speech: "発話", language: "言語", cognitive_task: "認知課題", passive_viewing: "受動視聴", sleep: "睡眠", clinical_routine: "臨床検査", long_term_monitoring: "長時間モニタリング", anesthesia: "麻酔", neurofeedback: "ニューロフィードバック", other: "その他" },
       dom: { clinical: "臨床", epilepsy: "てんかん", sleep: "睡眠", bci: "BCI", emotion: "感情", cognitive: "認知", perception: "知覚", motor: "運動", resting_state: "安静時", development: "発達", psychiatry: "精神医学", neurology: "神経学", other: "その他" },
       ann: { event_markers: "イベントマーカー", class_labels: "クラスラベル", self_report_ratings: "主観評価", clinical_diagnosis: "診断", clinical_report: "臨床レポート", normal_abnormal: "正常 / 異常", seizure_annotations: "発作の注釈", event_annotations: "臨床イベント", sleep_stages: "睡眠段階", artifact_annotations: "アーチファクトの印", behavioral_responses: "行動反応", questionnaires: "質問紙", other: "その他" },
@@ -322,12 +323,12 @@ const L = {
       chnames: "The list of electrode (channel) names is registered; needed to align electrode positions", tasks: "A description of what participants did during recording is registered",
       agesex: "The documents state the participants' age (range or mean) or the numbers of women and men", quality: "The provider gives information on recording quality: impedances, bad-channel marks, artifact marks and the like" },
     ids_show: "Show the licenses in each group", ids_hide: "Hide license names",
-    any_min: "No minimum", any_max: "No maximum", range_hint: "Datasets that do not state the value are left out", data_h: "What the release holds",
+    any_min: "No minimum", any_max: "No maximum", range_hint: "Datasets that do not state the value are left out", data_h: "What the release holds", sel_all: "Select all", sel_none: "Clear", n_sel: n => `${n} selected`,
     fac: { paper: "Used in a paper", pub: "Paper venue (PubMed)", jfield: "Journal field", jq: "Journal quartile (SCImago)", tier: "Ease of access", mod: "Signals (modality)", par: "Task (paradigm)", dom: "Research domain", subj: "Subjects", hours: "Total hours", hps: "Hours per participant (stated in the documents)", hpc: "Hours per participant (computed: total hours / subjects)", dps: "Days recorded per participant", nch: "EEG channels",
       fs: "Sampling rate (Hz)", gb: "Size (GB)", mont: "Montage", maker: "Device maker", elec: "Electrode type", ann: "Labels and annotations", cond: "Participants",
       repo: "Repository", licfam: "License family", licx: "Leave out by license terms", lic: "License (exact)", com: "Commercial use", feat: "Must have" },
     sorts: { subj: "Most subjects", hours: "Longest recordings", nch: "Most channels", fs: "Highest sampling rate", gb: "Largest", year: "Newest", name: "Name" },
-    val: { pub: { pubmed: "Has a PubMed id", nopmid: "No PubMed id (per OpenAlex)", nodoi: "Paper DOI not registered", nopaper: "No paper registered" }, mod: { scalp_eeg: "Scalp EEG", ear_eeg: "Ear EEG", ieeg: "Intracranial EEG (incl. ECoG, SEEG)", ieeg_ecog: "Intracranial EEG: ECoG", ieeg_seeg: "Intracranial EEG: SEEG", psg: "Polysomnography", meg: "MEG", eog: "EOG", ecg: "ECG", emg: "EMG", eye_tracking: "Eye tracking", fnirs: "fNIRS", fmri: "fMRI", eda: "Electrodermal activity", respiration: "Respiration", video: "Video", audio: "Audio", other_physiological: "Other physiological signals" },
+    val: { jfield: { "": "No field (journal not registered)" }, pub: { pubmed: "Has a PubMed id", nopmid: "No PubMed id (per OpenAlex)", nodoi: "Paper DOI not registered", nopaper: "No paper registered" }, mod: { scalp_eeg: "Scalp EEG", ear_eeg: "Ear EEG", ieeg: "Intracranial EEG (incl. ECoG, SEEG)", ieeg_ecog: "Intracranial EEG: ECoG", ieeg_seeg: "Intracranial EEG: SEEG", psg: "Polysomnography", meg: "MEG", eog: "EOG", ecg: "ECG", emg: "EMG", eye_tracking: "Eye tracking", fnirs: "fNIRS", fmri: "fMRI", eda: "Electrodermal activity", respiration: "Respiration", video: "Video", audio: "Audio", other_physiological: "Other physiological signals" },
       par: { resting_eyes_open: "Resting (eyes open)", resting_eyes_closed: "Resting (eyes closed)", resting_unspecified: "Resting", motor_imagery: "Motor imagery", motor_execution: "Motor execution", p300_erp: "P300", ssvep: "SSVEP", auditory_erp: "Auditory ERP", visual_erp: "Visual ERP", emotion_induction: "Emotion induction", imagined_speech: "Imagined speech", overt_speech: "Overt speech", language: "Language", cognitive_task: "Cognitive task", passive_viewing: "Passive viewing", sleep: "Sleep", clinical_routine: "Routine clinical EEG", long_term_monitoring: "Long-term monitoring", anesthesia: "Anesthesia", neurofeedback: "Neurofeedback", other: "Other" },
       dom: { clinical: "Clinical", epilepsy: "Epilepsy", sleep: "Sleep", bci: "BCI", emotion: "Emotion", cognitive: "Cognition", perception: "Perception", motor: "Motor", resting_state: "Resting state", development: "Development", psychiatry: "Psychiatry", neurology: "Neurology", other: "Other" },
       ann: { event_markers: "Event markers", class_labels: "Class labels", self_report_ratings: "Self-report ratings", clinical_diagnosis: "Diagnosis", clinical_report: "Clinical report", normal_abnormal: "Normal / abnormal", seizure_annotations: "Seizure annotations", event_annotations: "Clinical events", sleep_stages: "Sleep stages", artifact_annotations: "Artifact marks", behavioral_responses: "Behavioral responses", questionnaires: "Questionnaires", other: "Other" }, cond: { healthy: "Includes healthy", patient: "Includes patients", mixed: "Patients and controls" }, elec: { wet_gel: "Gel (wet)", saline: "Saline", dry: "Dry", intracranial: "Intracranial", mixed: "Mixed" },
@@ -480,8 +481,10 @@ const RANGE = { subj: [5, 10, 20, 30, 50, 100, 200, 500, 1000, 5000], hours: [1,
   hps: [0.1, 0.25, 0.5, 1, 2, 5, 10, 24], hpc: [0.1, 0.25, 0.5, 1, 2, 5, 10, 24], dps: [1, 2, 3, 5, 7, 14, 30],
   fs: [100, 128, 200, 250, 256, 500, 512, 1000, 2000, 5000], gb: [0.1, 1, 5, 10, 50, 100, 500, 1000] };
 const ORDER = ["paper", "pub", "jfield", "jq", "tier", "mod", "par", "subj", "hps", "hpc", "dps", "nch", "fs", "hours", "gb", "dom", "ann", "cond", "mont", "elec", "maker", "licfam", "licx", "lic", "com", "repo", "feat"].filter(k => k !== "jq" || D.some(d => d._jq.length));
+// No value counts as the option "" (not checked), so selecting every option keeps such datasets.
+const gv = (k, d) => { const g = CHECK[k].get(d); return g.length || CHECK[k].all || k === "paper" ? g : [""]; };
 const vlabel = (k, v) => CHECK[k] && CHECK[k].label ? CHECK[k].label(v) : ((T().val[k] || {})[v] || v || T().not_checked);
-const passCheck = (d, k) => { const sel = state.f[k]; if (!sel || !sel.size) return true; const g = CHECK[k].get(d); return CHECK[k].all ? [...sel].every(v => g.includes(v)) : g.some(v => sel.has(v)); };
+const passCheck = (d, k) => { const sel = state.f[k]; if (!sel || !sel.size) return true; const g = gv(k, d); return CHECK[k].all ? [...sel].every(v => g.includes(v)) : g.some(v => sel.has(v)); };
 const passRange = (d, k) => { const r = state.r[k]; if (!r || (r[0] === "" && r[1] === "")) return true; const x = d._r[k]; if (x === null || x === undefined || isNaN(x)) return false;
   return (r[0] === "" || x >= +r[0]) && (r[1] === "" || x <= +r[1]); };
 const qWords = () => state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -492,6 +495,7 @@ const passAll = (d, skip) => { const q = qWords(); if (!(state.all || usable(d))
 const nActive = () => Object.values(state.f).reduce((a, s) => a + s.size, 0) + Object.values(state.r).filter(r => r && (r[0] !== "" || r[1] !== "")).length + (state.all ? 1 : 0);
 function toggle(k, v) { const s = (state.f[k] ??= new Set()); s.has(v) ? s.delete(v) : s.add(v); state.shown = 100; render(); }
 const fmtN = x => x >= 1000 ? (x / 1000) + "k" : String(x);
+const BULK = {};
 function renderFacets() {
   const t = T(), body = [];
   body.push(`<details class="fset" open><summary>${esc(t.data_h)}${state.all ? `<span class="sel">1</span>` : ""}</summary><div class="opts">
@@ -508,13 +512,16 @@ function renderFacets() {
           return `<label class="opt"><input type="checkbox" data-k="licx" value="${v}" ${sel.has(v) ? "checked" : ""}><span class="lb">${esc(t.val.licx[v])}</span><span class="n">${n}</span></label>`; }).join("")}
         <div class="hint">${esc(t.lic_hint)}</div></div></details>`); continue; }
     const c = CHECK[k], sel = state.f[k] || new Set(), cnt = {};
-    D.forEach(d => { if (passAll(d, c.all ? null : k)) c.get(d).forEach(v => cnt[v] = (cnt[v] || 0) + 1); });
-    const all = new Set([...D.flatMap(d => (state.all || usable(d)) ? c.get(d) : []), ...sel]);
+    D.forEach(d => { if (passAll(d, c.all ? null : k)) gv(k, d).forEach(v => cnt[v] = (cnt[v] || 0) + 1); });
+    const all = new Set([...D.flatMap(d => (state.all || usable(d)) ? gv(k, d) : []), ...sel]);
     let vals = [...all].sort((a, b) => c.order ? c.order(a) - c.order(b) : ((cnt[b] || 0) - (cnt[a] || 0)) || String(a).localeCompare(String(b)));
     if (!vals.length) continue;
     const top = c.top && !state.more[k] ? c.top : Infinity, hiddenN = Math.max(0, vals.length - top);
+    const allVals = vals;
     vals = vals.filter((v, i) => i < top || sel.has(v));
-    body.push(`<details class="fset" data-k="${k}" ${c.open || sel.size ? "open" : ""}><summary>${esc(t.fac[k])}${sel.size ? `<span class="sel">${sel.size}</span>` : ""}</summary><div class="opts">
+    const bulk = c.all ? "" : `<div class="bulk"><button type="button" class="link" data-bulk="${k}" data-on="1">${esc(t.sel_all)}</button><button type="button" class="link" data-bulk="${k}" data-on="0">${esc(t.sel_none)}</button></div>`;
+    BULK[k] = allVals;
+    body.push(`<details class="fset" data-k="${k}" ${c.open || sel.size ? "open" : ""}><summary>${esc(t.fac[k])}${sel.size ? `<span class="sel">${sel.size}</span>` : ""}</summary><div class="opts">${bulk}
       ${vals.map(v => `<label class="opt${cnt[v] || sel.has(v) ? "" : " zero"}"><input type="checkbox" data-k="${k}" value="${esc(v)}" ${sel.has(v) ? "checked" : ""} ${cnt[v] || sel.has(v) ? "" : "disabled"}><span class="lb">${esc(vlabel(k, v))}${k === "licfam" && state.licIds && LICS[v] ? `<span class="ids">${[...LICS[v]].sort().map(esc).join(" · ")}</span>` : ""}${k === "feat" && t.featd[v] ? `<span class="desc">${esc(t.featd[v])}</span>` : ""}</span><span class="n">${cnt[v] || 0}</span></label>`).join("")}
       ${k === "feat" ? `<div class="hint">${esc(t.feat_hint)}</div>` : ""}
       ${k === "licfam" ? `<button type="button" class="link" data-ids="1">${esc(state.licIds ? t.ids_hide : t.ids_show)}</button>` : ""}
@@ -530,7 +537,9 @@ function renderFacets() {
   if (state.all) chips.push(`<button type="button" class="achip" data-x="all">${esc(t.show_all(D.filter(d => !usable(d)).length))}<span class="xx">×</span></button>`);
   for (const k of ORDER) {
     if (RANGE[k]) { const r = state.r[k]; if (r && (r[0] !== "" || r[1] !== "")) chips.push(`<button type="button" class="achip" data-x="r:${k}"><b>${esc(t.fac[k])}</b> ${r[0] !== "" ? fmtN(+r[0]) : ""}〜${r[1] !== "" ? fmtN(+r[1]) : ""}<span class="xx">×</span></button>`); continue; }
-    (state.f[k] || new Set()).forEach(v => chips.push(`<button type="button" class="achip" data-x="f:${k}:${esc(v)}"><b>${esc(t.fac[k])}</b> ${esc(vlabel(k, v))}<span class="xx">×</span></button>`));
+    const fs = state.f[k] || new Set();
+    if (fs.size > 5) { chips.push(`<button type="button" class="achip" data-x="c:${k}"><b>${esc(t.fac[k])}</b> ${esc(t.n_sel(fs.size))}<span class="xx">×</span></button>`); continue; }
+    fs.forEach(v => chips.push(`<button type="button" class="achip" data-x="f:${k}:${esc(v)}"><b>${esc(t.fac[k])}</b> ${esc(vlabel(k, v))}<span class="xx">×</span></button>`));
   }
   const n = nActive(), act = document.getElementById("active");
   act.innerHTML = chips.join("") + (n ? `<button type="button" class="link" data-x="clear">${esc(t.clear)}</button>` : ""); act.hidden = !n;
@@ -542,12 +551,13 @@ document.getElementById("fbody").addEventListener("change", e => { const el = e.
     if (r[0] !== "" && r[1] !== "" && +r[0] > +r[1]) r[el.dataset.i0 === "0" ? 1 : 0] = el.value; state.shown = 100; render(); return; }
   if (el.dataset.k) toggle(el.dataset.k, el.value); });
 document.getElementById("fbody").addEventListener("click", e => { if (e.target.closest("[data-ids]")) { state.licIds = !state.licIds; renderFacets(); return; }
+  const bk = e.target.closest("[data-bulk]"); if (bk) { const k = bk.dataset.bulk; state.f[k] = bk.dataset.on === "1" ? new Set(BULK[k]) : new Set(); state.shown = 100; render(); return; }
   const b = e.target.closest("[data-more]"); if (!b) return; state.more[b.dataset.more] = !state.more[b.dataset.more]; renderFacets(); });
 const clearAll = () => { state.f = {}; state.r = {}; state.all = false; state.shown = 100; render(); };
 document.getElementById("f-clear").addEventListener("click", clearAll);
 document.getElementById("active").addEventListener("click", e => { const b = e.target.closest("[data-x]"); if (!b) return; const x = b.dataset.x;
   if (x === "clear") return clearAll(); if (x === "all") state.all = false;
-  else if (x.startsWith("r:")) delete state.r[x.slice(2)]; else { const [, k, ...v] = x.split(":"); state.f[k]?.delete(v.join(":")); }
+  else if (x.startsWith("r:")) delete state.r[x.slice(2)]; else if (x.startsWith("c:")) delete state.f[x.slice(2)]; else { const [, k, ...v] = x.split(":"); state.f[k]?.delete(v.join(":")); }
   state.shown = 100; render(); });
 const facetsEl = document.getElementById("facets");
 const openF = on => { facetsEl.classList.toggle("open", on); document.body.style.overflow = on ? "hidden" : ""; };
