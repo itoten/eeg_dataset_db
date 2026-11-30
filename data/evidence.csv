@@ -1410,6 +1410,9 @@ ds001849/acquisition_setups:main.reference/01,ds001849,acquisition_setups:main.r
 ds001849/acquisition_setups:main.sampling_rate_hz/01,ds001849,acquisition_setups:main.sampling_rate_hz,5000,ds001849_sidecar,SamplingFrequency,2026-11-14,script,current,
 ds001849/acquisition_setups:main.sampling_rate_hz/02,ds001849,acquisition_setups:main.sampling_rate_hz,5000,ds001849_docd693a4,EEG signals were sampled at 5000 Hz (DC filtered at 1000 Hz),2026-11-15,claude,current,Audit reviewer; scope: not given
 ds001849/content_class/01,ds001849,content_class,eeg_signals,ds001849_docd693a4,EEG signals were sampled at 5000 Hz (DC filtered at 1000 Hz) from 30 recording scalp electrodes in a 10–20 arrangement using a TMS-compatible EEG,2026-11-16,claude,current,
+ds001849/days_per_subject_reported/01,ds001849,days_per_subject_reported,unknown,ds001849_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states over how many days each participant was recorded
+ds001849/hours_per_subject_reported/01,ds001849,hours_per_subject_reported,unknown,ds001849_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the recording time per participant
+ds001849/hours_reported/01,ds001849,hours_reported,unknown,ds001849_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the total recording time
 ds001849/is_bids/01,ds001849,is_bids,true,ds001849_record,dataset_description.json BIDSVersion 2.7.0,2026-11-14,script,current,
 ds001849/license_spdx/01,ds001849,license_spdx,CC0-1.0,ds001849_record,License: CC0,2026-11-14,script,current,
 ds001849/modalities/01,ds001849,modalities,scalp_eeg,ds001849_record,Available Modalities: eeg,2026-11-14,script,current,
@@ -1749,6 +1752,8 @@ ds002720/acquisition_setups:main.reference/01,ds002720,acquisition_setups:main.r
 ds002720/acquisition_setups:main.sampling_rate_hz/01,ds002720,acquisition_setups:main.sampling_rate_hz,1000,ds002720_sidecar,SamplingFrequency,2026-11-14,script,current,
 ds002720/acquisition_setups:main.sampling_rate_hz/02,ds002720,acquisition_setups:main.sampling_rate_hz,1000,ds002720_doc0f8f40,The sampling rate is 1 kHz,2026-11-15,claude,current,Audit reviewer; scope: not given
 ds002720/content_class/01,ds002720,content_class,eeg_signals,ds002720_doc0f8f40,The dataset contains the electroencephalogram (EEG) data from 19 healthy participants,2026-11-16,claude,current,
+ds002720/days_per_subject_reported/01,ds002720,days_per_subject_reported,unknown,ds002720_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states over how many days each participant was recorded
+ds002720/hours_reported/01,ds002720,hours_reported,unknown,ds002720_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the total recording time
 ds002720/is_bids/01,ds002720,is_bids,true,ds002720_record,dataset_description.json BIDSVersion 1.0.2,2026-11-14,script,current,
 ds002720/license_spdx/01,ds002720,license_spdx,CC0-1.0,ds002720_record,License: CC0,2026-11-14,script,current,
 ds002720/modalities/01,ds002720,modalities,scalp_eeg,ds002720_record,Available Modalities: eeg,2026-11-14,script,current,
@@ -1776,7 +1781,9 @@ ds002721/acquisition_setups:main.reference/01,ds002721,acquisition_setups:main.r
 ds002721/acquisition_setups:main.sampling_rate_hz/01,ds002721,acquisition_setups:main.sampling_rate_hz,1000,ds002721_sidecar,SamplingFrequency,2026-11-14,script,current,
 ds002721/acquisition_setups:main.sampling_rate_hz/02,ds002721,acquisition_setups:main.sampling_rate_hz,1000,ds002721_doc514e2d,The sampling rate is 1 kHz,2026-11-15,claude,current,Audit reviewer; scope: not given
 ds002721/content_class/01,ds002721,content_class,eeg_signals,ds002721_doc514e2d,The dataset contains unprocessed EEG data from all 31 participants,2026-11-16,claude,current,
+ds002721/days_per_subject_reported/01,ds002721,days_per_subject_reported,unknown,ds002720_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states over how many days each participant was recorded
 ds002721/domains/01,ds002721,domains,emotion,ds002721_doc514e2d,investigate the EEG neural correlates of music-induced emotion,2026-11-15,claude,current,Audit reviewer; scope: not given
+ds002721/hours_reported/01,ds002721,hours_reported,unknown,ds002720_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the total recording time
 ds002721/is_bids/01,ds002721,is_bids,true,ds002721_record,dataset_description.json BIDSVersion 1.0.2,2026-11-14,script,current,
 ds002721/license_spdx/01,ds002721,license_spdx,CC0-1.0,ds002721_record,License: CC0,2026-11-14,script,current,
 ds002721/modalities/01,ds002721,modalities,scalp_eeg,ds002721_record,Available Modalities: eeg,2026-11-14,script,current,
@@ -4982,6 +4989,9 @@ ds004306/acquisition_setups:main.n_channels_eeg/01,ds004306,acquisition_setups:m
 ds004306/acquisition_setups:main.sampling_rate_hz/01,ds004306,acquisition_setups:main.sampling_rate_hz,1024,ds004306_sidecar,SamplingFrequency,2026-11-14,script,current,
 ds004306/acquisition_setups:main.sampling_rate_hz/02,ds004306,acquisition_setups:main.sampling_rate_hz,1024,ds004306_docf66f0a,"The sampling rate was 1024 Hz, with a 24-bit resolution.",2026-11-15,claude,current,Audit reviewer; scope: not given
 ds004306/content_class/01,ds004306,content_class,eeg_signals,ds004306_doc06e4f6,This dataset consists of electroencephalography (EEG) signals acquired with a 124 EEG ANT-Neuro device.,2026-11-16,claude,current,
+ds004306/days_per_subject_reported/01,ds004306,days_per_subject_reported,unknown,ds004306_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states over how many days each participant was recorded
+ds004306/hours_per_subject_reported/01,ds004306,hours_per_subject_reported,unknown,ds004306_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the recording time per participant
+ds004306/hours_reported/01,ds004306,hours_reported,unknown,ds004306_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the total recording time
 ds004306/is_bids/01,ds004306,is_bids,true,ds004306_record,dataset_description.json BIDSVersion 1.7.0,2026-11-14,script,current,
 ds004306/license_spdx/01,ds004306,license_spdx,CC0-1.0,ds004306_record,License: CC0,2026-11-14,script,current,
 ds004306/modalities/01,ds004306,modalities,scalp_eeg,ds004306_record,Available Modalities: eeg,2026-11-14,script,current,
@@ -5051,6 +5061,8 @@ ds004324/acquisition_setups:main.montage_system/01,ds004324,acquisition_setups:m
 ds004324/acquisition_setups:main.n_channels_eeg/01,ds004324,acquisition_setups:main.n_channels_eeg,28,ds004324_sidecar,EEGChannelCount,2026-11-14,script,current,
 ds004324/acquisition_setups:main.sampling_rate_hz/01,ds004324,acquisition_setups:main.sampling_rate_hz,500,ds004324_sidecar,SamplingFrequency,2026-11-14,script,current,
 ds004324/content_class/01,ds004324,content_class,eeg_signals,ds004324_sidecar,"""EEGChannelCount"": 28",2026-11-16,claude,current,
+ds004324/days_per_subject_reported/01,ds004324,days_per_subject_reported,unknown,ds004324_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states over how many days each participant was recorded
+ds004324/hours_reported/01,ds004324,hours_reported,unknown,ds004324_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the total recording time
 ds004324/is_bids/01,ds004324,is_bids,true,ds004324_record,dataset_description.json BIDSVersion 1.6.0,2026-11-14,script,current,
 ds004324/license_spdx/01,ds004324,license_spdx,CC0-1.0,ds004324_record,License: CC0,2026-11-14,script,current,
 ds004324/modalities/01,ds004324,modalities,scalp_eeg,ds004324_record,Available Modalities: eeg,2026-11-14,script,current,
@@ -5092,6 +5104,7 @@ ds004348/acquisition_setups:main.n_channels_eeg/01,ds004348,acquisition_setups:m
 ds004348/acquisition_setups:main.reference/01,ds004348,acquisition_setups:main.reference,Cz,ds004348_sidecar,EEGReference,2026-11-14,script,current,
 ds004348/acquisition_setups:main.sampling_rate_hz/01,ds004348,acquisition_setups:main.sampling_rate_hz,200,ds004348_sidecar,SamplingFrequency,2026-11-14,script,current,
 ds004348/content_class/01,ds004348,content_class,eeg_signals,ds004348_doc1ee77b,The data set contains nightly EEG recordings from 9 healthy participants ('subjects').,2026-11-16,claude,current,
+ds004348/days_per_subject_reported/01,ds004348,days_per_subject_reported,unknown,ds004348_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states over how many days each participant was recorded
 ds004348/is_bids/01,ds004348,is_bids,true,ds004348_record,dataset_description.json BIDSVersion 1.7.0,2026-11-14,script,current,
 ds004348/license_spdx/01,ds004348,license_spdx,CC0-1.0,ds004348_record,License: CC0,2026-11-14,script,current,
 ds004348/modalities/01,ds004348,modalities,scalp_eeg,ds004348_record,Available Modalities: eeg,2026-11-14,script,superseded,superseded by ds004348/modalities/02
@@ -5120,6 +5133,9 @@ ds004350/acquisition_setups:main.sampling_rate_hz/01,ds004350,acquisition_setups
 ds004350/acquisition_setups:main.sampling_rate_hz/02,ds004350,acquisition_setups:main.sampling_rate_hz,256,ds004350_doc5eef55,down-sampled from 2048 to 256 Hz,2026-11-15,claude,conflicting,Audit reviewer; scope: distributed signals; recorded at 2048 hz per paper
 ds004350/acquisition_setups:main.sampling_rate_hz/03,ds004350,acquisition_setups:main.sampling_rate_hz,2048,ds004350_docccebfe,2048 Hz sampling rate for the first and last day of the protocol,2026-11-15,claude,conflicting,Audit reviewer; scope: as recorded
 ds004350/content_class/01,ds004350,content_class,eeg_signals,ds004350_doc5eef55,The EEG data was average referenced and down-sampled from 2048 to 256 Hz.,2026-11-16,claude,current,
+ds004350/days_per_subject_reported/01,ds004350,days_per_subject_reported,8,ds004350_docccebfe,We therefore designed a novel double-blind 8-day closed-loop neurofeedback protocol,2026-11-30,claude,current,Audit reviewer; scope: not given
+ds004350/hours_per_subject_reported/01,ds004350,hours_per_subject_reported,unknown,ds004350_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the recording time per participant
+ds004350/hours_reported/01,ds004350,hours_reported,unknown,ds004350_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the total recording time
 ds004350/is_bids/01,ds004350,is_bids,true,ds004350_record,dataset_description.json BIDSVersion v1.8.0,2026-11-14,script,current,
 ds004350/license_spdx/01,ds004350,license_spdx,CC0-1.0,ds004350_record,License: CC0,2026-11-14,script,current,
 ds004350/modalities/01,ds004350,modalities,scalp_eeg,ds004350_record,Available Modalities: eeg,2026-11-14,script,current,
@@ -5485,6 +5501,8 @@ ds004444/acquisition_setups:main.reference/02,ds004444,acquisition_setups:main.r
 ds004444/acquisition_setups:main.sampling_rate_hz/01,ds004444,acquisition_setups:main.sampling_rate_hz,1000,ds004444_sidecar,SamplingFrequency,2026-11-14,script,current,
 ds004444/acquisition_setups:main.sampling_rate_hz/02,ds004444,acquisition_setups:main.sampling_rate_hz,1000,ds004444_docc72bf5,EEG signals were measured at a 1000 Hz sampling rate,2026-11-15,claude,current,Audit reviewer; scope: all four datasets
 ds004444/content_class/01,ds004444,content_class,eeg_signals,ds004444_docc72bf5,All EEG data were acquired with a high-density scalp EEG setup containing 128 channels covering the whole head.,2026-11-16,claude,current,
+ds004444/hours_per_subject_reported/01,ds004444,hours_per_subject_reported,unknown,ds004444_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the recording time per participant
+ds004444/hours_reported/01,ds004444,hours_reported,unknown,ds004444_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the total recording time
 ds004444/is_bids/01,ds004444,is_bids,true,ds004444_record,dataset_description.json BIDSVersion 1.7.0,2026-11-14,script,current,
 ds004444/license_spdx/01,ds004444,license_spdx,CC0-1.0,ds004444_record,License: CC0,2026-11-14,script,current,
 ds004444/modalities/01,ds004444,modalities,scalp_eeg,ds004444_record,Available Modalities: eeg,2026-11-14,script,current,
