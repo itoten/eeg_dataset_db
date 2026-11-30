@@ -12553,6 +12553,7 @@ ds006465/acquisition_setups:main.n_channels_eeg/02,ds006465,acquisition_setups:m
 ds006465/acquisition_setups:main.sampling_rate_hz/01,ds006465,acquisition_setups:main.sampling_rate_hz,500,ds006465_sidecar,SamplingFrequency,2026-11-14,script,current,
 ds006465/acquisition_setups:main.sampling_rate_hz/02,ds006465,acquisition_setups:main.sampling_rate_hz,500,ds006465_doc13243d,Neuracle data downsampled to 500 Hz.,2026-11-16,claude,current,"Audit reviewer; scope: distributed data, neuracle subjects (sub 16-20)"
 ds006465/content_class/01,ds006465,content_class,eeg_signals,ds006465_doc13243d,The dataset comprises EEG recordings from 20 participants completing four experimental blocks within one day,2026-11-16,claude,current,
+ds006465/hours_reported/01,ds006465,hours_reported,unknown,ds006465_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the total recording time
 ds006465/is_bids/01,ds006465,is_bids,true,ds006465_record,dataset_description.json BIDSVersion 1.7.0,2026-11-14,script,current,
 ds006465/license_spdx/01,ds006465,license_spdx,CC0-1.0,ds006465_record,License: CC0,2026-11-14,script,current,
 ds006465/modalities/01,ds006465,modalities,scalp_eeg,ds006465_record,Available Modalities: eeg,2026-11-14,script,current,
@@ -15083,6 +15084,9 @@ ds007615/acquisition_setups:main.reference/01,ds007615,acquisition_setups:main.r
 ds007615/acquisition_setups:main.sampling_rate_hz/01,ds007615,acquisition_setups:main.sampling_rate_hz,2048,ds007615_sidecar,SamplingFrequency,2026-11-14,script,current,
 ds007615/acquisition_setups:main.sampling_rate_hz/02,ds007615,acquisition_setups:main.sampling_rate_hz,2048,ds007615_doc5fe52a,Signal sampling rate: 2048 Hz.,2026-11-16,claude,current,Audit reviewer; scope: not given
 ds007615/content_class/01,ds007615,content_class,eeg_signals,ds007615_doc5fe52a,"This dataset contains EEG recordings from 69 healthy women, acquired at the Department of Psychology, University of Oslo, Norway.",2026-11-16,claude,current,
+ds007615/days_per_subject_reported/01,ds007615,days_per_subject_reported,unknown,ds007615_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states over how many days each participant was recorded
+ds007615/hours_per_subject_reported/01,ds007615,hours_per_subject_reported,unknown,ds007615_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the recording time per participant
+ds007615/hours_reported/01,ds007615,hours_reported,unknown,ds007615_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the total recording time
 ds007615/is_bids/01,ds007615,is_bids,true,ds007615_record,dataset_description.json BIDSVersion 1.9.0,2026-11-14,script,current,
 ds007615/license_spdx/01,ds007615,license_spdx,CC0-1.0,ds007615_record,License: CC0,2026-11-14,script,current,
 ds007615/modalities/01,ds007615,modalities,scalp_eeg,ds007615_record,Available Modalities: eeg,2026-11-14,script,superseded,superseded by ds007615/modalities/02
@@ -15455,6 +15459,8 @@ ds007788/acquisition_setups:main.reference/02,ds007788,acquisition_setups:main.r
 ds007788/acquisition_setups:main.sampling_rate_hz/01,ds007788,acquisition_setups:main.sampling_rate_hz,100,ds007788_sidecar,SamplingFrequency,2026-11-14,script,current,
 ds007788/acquisition_setups:main.sampling_rate_hz/02,ds007788,acquisition_setups:main.sampling_rate_hz,100,figshare_28736903_doc56c93e,at a sampling rate of 100 Hz,2026-11-16,claude,current,Audit reviewer; scope: not given
 ds007788/content_class/01,ds007788,content_class,eeg_signals,ds007788_doc57890d,"The dataset includes 60-channel EEG, 4-channel EOG, motion data from two IMU sensors",2026-11-16,claude,current,
+ds007788/hours_per_subject_reported/01,ds007788,hours_per_subject_reported,unknown,figshare_22248265_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the recording time per participant
+ds007788/hours_reported/01,ds007788,hours_reported,unknown,figshare_22248265_paper_a,,2026-11-30,claude,current,Audit reviewer read the paper's full text and the record; neither states the total recording time
 ds007788/is_bids/01,ds007788,is_bids,true,ds007788_record,dataset_description.json BIDSVersion 1.8.0,2026-11-14,script,current,
 ds007788/license_spdx/01,ds007788,license_spdx,CC0-1.0,ds007788_record,License: CC0,2026-11-14,script,current,
 ds007788/modalities/01,ds007788,modalities,scalp_eeg,ds007788_record,"Available Modalities: eeg, motion",2026-11-14,script,superseded,superseded by ds007788/modalities/02
