@@ -289,12 +289,19 @@ def main():
             (rep["accepted"] if ok else rep["rejected"]).append({"dataset_id": did, "what": "record_by_authors", "url": rb.get("url"), "quote": rb.get("quote"),
                                                                 "why": "" if ok else "a name is not on the record page"})
             record_primary = ok
-        # the record source(s) of this dataset: primary only when checked
+        # the record source(s) of this dataset: primary only when checked. A pass that does not ask who made
+        # the record (e.g. the duration pass) gives no answer; then the earlier finding stands.
+        recs = []
         for ln in B.db["dataset_sources"][1]:
             if ln["dataset_id"] == did and ln["role"] == "distribution":
                 s = next(x for x in B.db["sources"][1] if x["source_id"] == ln["source_id"])
                 if s["kind"] == "repository_record" and s["source_id"].startswith(did.split("_")[0]):
-                    s.update(publisher="authors" if record_primary else "third_party", source_type="primary" if record_primary else "secondary")
+                    recs.append(s)
+        if not rb:
+            record_primary = any(s["source_type"] == "primary" for s in recs)
+        else:
+            for s in recs:
+                s.update(publisher="authors" if record_primary else "third_party", source_type="primary" if record_primary else "secondary")
         cls, cands = content_class(it, ve)
         for c in cands:
             if check(did, "content_class", c.get("url"), c.get("quote")):
