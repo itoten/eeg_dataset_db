@@ -143,7 +143,7 @@ def numbers_in(quote):
     return out
 
 
-def value_ok(kind, value, quote):
+def value_ok(kind, value, quote, approx_ok=False):
     v = str(value).strip()
     if not v:
         return False
@@ -154,9 +154,12 @@ def value_ok(kind, value, quote):
             return False
         if not any(abs(float(n) - x) < 1e-9 for n in numbers_in(quote) if re.fullmatch(r"\d+(?:\.\d+)?", n)):
             return False
-        # a bound ("over 22 hours", "≥ 1000 Hz") is not the value itself
+        # a bound ("over 22 hours", "≥ 1000 Hz") is not the value itself. For durations the maintainer accepts an
+        # approximate value as stated ("approximately 1 hour of EEG per participant", 2026-11-30).
         num = re.escape(v[:-2] if v.endswith(".0") else v)
-        return not re.search(r"(?:[≥≤><~≈]|\b(?:over|about|approximately|approx\.?|around|nearly|almost|more than|less than|up to|at least|at most)\s*)\s*" + num + r"(?![\d.])", quote.replace(",", ""), re.I)
+        approx = r"" if approx_ok else r"about|approximately|approx\.?|around|"
+        marks = r"[≥≤><]" if approx_ok else r"[≥≤><~≈]"
+        return not re.search(r"(?:" + marks + r"|\b(?:" + approx + r"over|nearly|almost|more than|less than|up to|at least|at most)\s*)\s*" + num + r"(?![\d.])", quote.replace(",", ""), re.I)
     if kind == "text":
         return alnum(v) in alnum(quote)
     return True  # other enums: the mapping is the reviewer's reading; the quote is checked
@@ -346,7 +349,7 @@ def main():
             if fld in DURATION_UNITS and conv is None:
                 rep["rejected"].append({"dataset_id": did, "what": fld, "why": f"unit '{fct.get('unit')}' not accepted"})
                 continue
-            if not value_ok(kind, val, q) or not enum_ok(fld, str(val).strip(), q):
+            if not value_ok(kind, val, q, approx_ok=fld in DURATION_UNITS) or not enum_ok(fld, str(val).strip(), q):
                 rep["rejected"].append({"dataset_id": did, "what": fld, "why": "value not in quote", "value": val, "quote": q})
                 rep["accepted"].pop()
                 continue
