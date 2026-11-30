@@ -11,7 +11,6 @@ Rules (CLAUDE.md "do not burden data sites"; limits as published, 2026-11-18):
 - Kaggle publishes no limit and blocked us after about 400 requests in a row, so it has a daily cap
   (DAILY) and a 24 h pause (PAUSES); the cap counts requests per host per day in cache/polite/<host>.count.
 """
-import fcntl
 import json
 import os
 import time
@@ -19,6 +18,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+
+from filelock import locked
 
 ROOT = Path(__file__).resolve().parents[2]
 STATE = ROOT / "cache" / "polite"
@@ -49,8 +50,7 @@ def request(url, data=None, headers=None, limit=None):
         cf.write_text(f"{today} {n + 1}")
     h = {"User-Agent": UA, **(headers or {})}
     for i in range(3):
-        with open(STATE / f"{host}.lock", "a+") as lk:
-            fcntl.flock(lk, fcntl.LOCK_EX)  # one request at a time per host
+        with locked(STATE / f"{host}.lock"):  # one request at a time per host
             last = STATE / f"{host}.last"
             wait = (float(last.read_text()) if last.exists() else 0) + GAP - time.time()
             if wait > 0:

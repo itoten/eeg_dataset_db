@@ -9,13 +9,14 @@
   and callers fall back to their cached copies.
 - ZENODO_TOKEN, if set, is sent as a bearer token (authenticated limit: 100/min, 5000/h). Not required.
 """
-import fcntl
 import json
 import os
 import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+from filelock import locked
 
 ROOT = Path(__file__).resolve().parents[2]
 STATE = ROOT / "cache" / "zenodo"
@@ -39,8 +40,7 @@ def get(url):
     if time.time() < blocked_until():
         raise Blocked(f"zenodo.org paused until {time.ctime(blocked_until())}")
     gap = SEARCH_GAP if "/api/records?" in url else GAP
-    with open(STATE / ".lock", "a+") as lk:
-        fcntl.flock(lk, fcntl.LOCK_EX)  # one request at a time across processes
+    with locked(STATE / ".lock"):  # one request at a time across processes
         last = STATE / ".last_request"
         wait = (float(last.read_text()) if last.exists() else 0) + gap - time.time()
         if wait > 0:
