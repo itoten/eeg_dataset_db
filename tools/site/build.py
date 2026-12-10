@@ -102,7 +102,9 @@ def main():
             "ch": ch, "papers": used.get(i, []),
         })
     commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short=12", "HEAD"], capture_output=True, text=True).stdout.strip()
-    data = {"meta": {"commit": commit, "built": datetime.date.today().isoformat()}, "S": S, "D": D}
+    # Copy of the saved filters, for visitors who get no db (signed out). Keep in step with the db.
+    presets = json.loads((ROOT / "tools" / "site" / "presets.json").read_text(encoding="utf-8"))
+    data = {"meta": {"commit": commit, "built": datetime.date.today().isoformat()}, "S": S, "D": D, "presets": presets}
     page = (ROOT / "tools" / "site" / "template.html").read_text(encoding="utf-8")
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("\ufffd", "\\ufffd")
     OUT.parent.mkdir(parents=True, exist_ok=True)

@@ -682,7 +682,8 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !drawer.hi
 
 // Saved filters: kept in the artifact's db (collection "presets"), so they survive rebuilding the page.
 // Everyone who can open the page may load them; only editors may save or delete (the db rules say so too).
-const PRESETS = { db: null, list: [], canEdit: false, delArmed: false };
+// Signed-out visitors get no db: they see the copy built into the page (tools/site/presets.json), load only.
+const PRESETS = { db: null, list: Array.isArray(DATA.presets) ? DATA.presets : [], canEdit: false, delArmed: false };
 const pMsg = s => { document.getElementById("p-msg").textContent = s || ""; };
 const snapState = () => ({
   f: Object.fromEntries(Object.entries(state.f).filter(([, s]) => s.size).map(([k, s]) => [k, [...s]])),
@@ -697,7 +698,7 @@ function applyPreset(p) {
   state.shown = 100; render();
 }
 function renderPresets() {
-  const box = document.getElementById("presets"); if (!PRESETS.db) { box.hidden = true; return; }
+  const box = document.getElementById("presets"); if (!PRESETS.db && !PRESETS.list.length) { box.hidden = true; return; }
   const t = T(); box.hidden = false;
   document.getElementById("p-l").textContent = t.p_h; document.getElementById("p-load").textContent = t.p_load;
   document.getElementById("p-save").textContent = t.p_save; document.getElementById("p-name").placeholder = t.p_name;

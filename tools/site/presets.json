@@ -1,0 +1,8 @@
+[
+  {"id": "expert-2026-11-30", "name": "専門家の基準", "saved_on": "2026-11-30",
+   "state": {"all": false, "q": "", "sort": ["subj", -1],
+             "f": {"pub": ["pubmed"], "jq": ["Q1"], "tier": ["open", "one_time_human", "per_dataset_human"],
+                   "mod": ["scalp_eeg"], "mont": ["10_20", "10_10", "10_05"], "lic": ["CC-BY-4.0", "CC0-1.0"],
+                   "cond": ["healthy_only", ""]},
+             "r": {"nch": ["4", ""]}}}
+]
